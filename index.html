@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Basit CRM</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="logo">CRM</div>
+    <nav>
+      <button class="nav-btn active" data-page="dashboard">Özet</button>
+      <button class="nav-btn" data-page="contacts">Müşteriler</button>
+      <button class="nav-btn" data-page="deals">Fırsatlar</button>
+    </nav>
+  </aside>
+
+  <main class="content">
+    <!-- ÖZET -->
+    <section id="page-dashboard" class="page active">
+      <h1>Özet</h1>
+      <div class="stats">
+        <div class="stat-card">
+          <span class="stat-number" id="stat-contacts">0</span>
+          <span class="stat-label">Müşteri</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-number" id="stat-deals">0</span>
+          <span class="stat-label">Fırsat</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-number" id="stat-value">₺0</span>
+          <span class="stat-label">Toplam Değer</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-number" id="stat-won">0</span>
+          <span class="stat-label">Kazanılan</span>
+        </div>
+      </div>
+      <h2>Son Fırsatlar</h2>
+      <div id="recent-deals"></div>
+    </section>
+
+    <!-- MÜŞTERİLER -->
+    <section id="page-contacts" class="page">
+      <div class="page-header">
+        <h1>Müşteriler</h1>
+        <button class="btn-primary" id="btn-add-contact">+ Müşteri Ekle</button>
+      </div>
+      <div class="search-bar">
+        <input type="text" id="contact-search" placeholder="İsim veya e-posta ara..." />
+      </div>
+      <table class="data-table">
+        <thead>
+          <tr><th>Ad Soyad</th><th>Şirket</th><th>E-posta</th><th>Telefon</th><th>İşlemler</th></tr>
+        </thead>
+        <tbody id="contacts-tbody"></tbody>
+      </table>
+    </section>
+
+    <!-- FIRSATLAR -->
+    <section id="page-deals" class="page">
+      <div class="page-header">
+        <h1>Fırsatlar</h1>
+        <button class="btn-primary" id="btn-add-deal">+ Fırsat Ekle</button>
+      </div>
+      <div class="kanban" id="kanban-board"></div>
+    </section>
+  </main>
+
+  <!-- MODAL: Müşteri -->
+  <div class="modal-overlay" id="modal-contact">
+    <div class="modal">
+      <h2 id="contact-modal-title">Müşteri Ekle</h2>
+      <form id="contact-form">
+        <input type="hidden" id="contact-id" />
+        <label>Ad Soyad *<input type="text" id="contact-name" required /></label>
+        <label>Şirket<input type="text" id="contact-company" /></label>
+        <label>E-posta<input type="email" id="contact-email" /></label>
+        <label>Telefon<input type="text" id="contact-phone" /></label>
+        <label>Not<textarea id="contact-note" rows="3"></textarea></label>
+        <div class="modal-actions">
+          <button type="button" class="btn-secondary" id="cancel-contact">İptal</button>
+          <button type="submit" class="btn-primary">Kaydet</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Fırsat -->
+  <div class="modal-overlay" id="modal-deal">
+    <div class="modal">
+      <h2 id="deal-modal-title">Fırsat Ekle</h2>
+      <form id="deal-form">
+        <input type="hidden" id="deal-id" />
+        <label>Fırsat Adı *<input type="text" id="deal-title" required /></label>
+        <label>Müşteri
+          <select id="deal-contact"></select>
+        </label>
+        <label>Değer (₺)<input type="number" id="deal-value" min="0" /></label>
+        <label>Aşama
+          <select id="deal-stage">
+            <option value="lead">Potansiyel</option>
+            <option value="contact">İletişimde</option>
+            <option value="proposal">Teklif Verildi</option>
+            <option value="won">Kazanıldı</option>
+            <option value="lost">Kaybedildi</option>
+          </select>
+        </label>
+        <label>Not<textarea id="deal-note" rows="3"></textarea></label>
+        <div class="modal-actions">
+          <button type="button" class="btn-secondary" id="cancel-deal">İptal</button>
+          <button type="submit" class="btn-primary">Kaydet</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Müşteri Detay -->
+  <div class="modal-overlay" id="modal-contact-detail">
+    <div class="modal modal-wide">
+      <h2 id="detail-name"></h2>
+      <div id="detail-info"></div>
+      <h3>Bu Müşteriye Ait Fırsatlar</h3>
+      <div id="detail-deals"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary" id="close-detail">Kapat</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
