@@ -352,6 +352,7 @@ function renderActivities() {
         ${a.note ? `<div class="activity-note">${esc(a.note)}</div>` : ''}
       </div>
       <div class="activity-actions">
+        <button class="btn-sm btn-edit" data-action="edit-activity" data-id="${a.id}">Düzenle</button>
         <button class="btn-sm btn-delete" data-action="delete-activity" data-id="${a.id}">Sil</button>
       </div>
     </div>`;
@@ -367,12 +368,17 @@ document.getElementById('activities-list').addEventListener('change', e => {
 });
 
 document.getElementById('activities-list').addEventListener('click', e => {
-  const btn = e.target.closest('[data-action="delete-activity"]');
+  const btn = e.target.closest('[data-action]');
   if (!btn) return;
-  if (!confirm('Bu aktiviteyi silmek istiyor musunuz?')) return;
-  activities = activities.filter(a => a.id !== parseInt(btn.dataset.id));
-  save('crm_activities', activities);
-  renderActivities();
+  const id = parseInt(btn.dataset.id);
+  if (btn.dataset.action === 'edit-activity') {
+    openActivityModal(id);
+  } else if (btn.dataset.action === 'delete-activity') {
+    if (!confirm('Bu aktiviteyi silmek istiyor musunuz?')) return;
+    activities = activities.filter(a => a.id !== id);
+    save('crm_activities', activities);
+    renderActivities();
+  }
 });
 
 document.getElementById('btn-add-activity').addEventListener('click', () => openActivityModal());
@@ -401,13 +407,12 @@ document.getElementById('activity-form').addEventListener('submit', e => {
     date: document.getElementById('activity-date').value,
     contactId: parseInt(document.getElementById('activity-contact').value) || null,
     note: document.getElementById('activity-note').value.trim(),
-    done: false,
   };
   if (id) {
     const idx = activities.findIndex(a => a.id === parseInt(id));
     activities[idx] = { ...activities[idx], ...data };
   } else {
-    activities.push({ id: nextActivityId++, ...data });
+    activities.push({ id: nextActivityId++, done: false, ...data });
     save('crm_aid', nextActivityId);
   }
   save('crm_activities', activities);
@@ -519,6 +524,11 @@ document.querySelectorAll('.modal-overlay').forEach(overlay => {
   overlay.addEventListener('click', e => {
     if (e.target === overlay) overlay.classList.remove('open');
   });
+});
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape')
+    document.querySelectorAll('.modal-overlay.open').forEach(m => m.classList.remove('open'));
 });
 
 // ─── XSS KORUMASI ──────────────────────────────────────────────
