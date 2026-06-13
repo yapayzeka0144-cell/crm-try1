@@ -40,7 +40,7 @@ document.querySelectorAll('.nav-btn').forEach(btn => {
     if (btn.dataset.page === 'dashboard')  renderDashboard();
     if (btn.dataset.page === 'contacts')   renderContacts();
     if (btn.dataset.page === 'deals')      renderDeals();
-    if (btn.dataset.page === 'activities') renderActivities();
+    if (btn.dataset.page === 'activities') renderActivities(document.getElementById('activity-search').value);
     if (btn.dataset.page === 'reports')    renderReports();
   });
 });
