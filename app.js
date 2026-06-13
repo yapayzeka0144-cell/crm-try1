@@ -262,6 +262,7 @@ function renderDeals() {
       if (deal && deal.stage !== newStage) {
         deal.stage = newStage;
         save('crm_deals', deals);
+        renderDashboard();
         renderDeals();
       }
     });
