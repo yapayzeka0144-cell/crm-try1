@@ -153,10 +153,12 @@ document.getElementById('contact-form').addEventListener('submit', e => {
 document.getElementById('cancel-contact').addEventListener('click', () => closeModal('modal-contact'));
 
 function deleteContact(id) {
-  if (!confirm('Bu müşteriyi silmek istediğinize emin misiniz?')) return;
-  contacts = contacts.filter(c => c.id !== id);
-  save('crm_contacts', contacts);
-  renderContacts(document.getElementById('contact-search').value);
+  showConfirm('Bu müşteriyi silmek istediğinize emin misiniz?', () => {
+    contacts = contacts.filter(c => c.id !== id);
+    save('crm_contacts', contacts);
+    renderDashboard();
+    renderContacts(document.getElementById('contact-search').value);
+  });
 }
 
 function openContactDetail(id) {
@@ -327,10 +329,12 @@ document.getElementById('deal-form').addEventListener('submit', e => {
 document.getElementById('cancel-deal').addEventListener('click', () => closeModal('modal-deal'));
 
 function deleteDeal(id) {
-  if (!confirm('Bu fırsatı silmek istediğinize emin misiniz?')) return;
-  deals = deals.filter(d => d.id !== id);
-  save('crm_deals', deals);
-  renderDeals();
+  showConfirm('Bu fırsatı silmek istediğinize emin misiniz?', () => {
+    deals = deals.filter(d => d.id !== id);
+    save('crm_deals', deals);
+    renderDashboard();
+    renderDeals();
+  });
 }
 
 // ─── AKTİVİTELER ───────────────────────────────────────────────
@@ -388,10 +392,11 @@ document.getElementById('activities-list').addEventListener('click', e => {
   if (btn.dataset.action === 'edit-activity') {
     openActivityModal(id);
   } else if (btn.dataset.action === 'delete-activity') {
-    if (!confirm('Bu aktiviteyi silmek istiyor musunuz?')) return;
-    activities = activities.filter(a => a.id !== id);
-    save('crm_activities', activities);
-    renderActivities(document.getElementById('activity-search').value);
+    showConfirm('Bu aktiviteyi silmek istiyor musunuz?', () => {
+      activities = activities.filter(a => a.id !== id);
+      save('crm_activities', activities);
+      renderActivities(document.getElementById('activity-search').value);
+    });
   }
 });
 
@@ -533,6 +538,13 @@ function renderReports() {
 // ─── MODAL YARDIMCILARI ─────────────────────────────────────────
 function openModal(id) { document.getElementById(id).classList.add('open'); }
 function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+function showConfirm(message, onConfirm) {
+  document.getElementById('confirm-message').textContent = message;
+  document.getElementById('confirm-ok').onclick = () => { closeModal('modal-confirm'); onConfirm(); };
+  document.getElementById('confirm-cancel').onclick = () => closeModal('modal-confirm');
+  openModal('modal-confirm');
+}
 
 document.querySelectorAll('.modal-overlay').forEach(overlay => {
   overlay.addEventListener('click', e => {

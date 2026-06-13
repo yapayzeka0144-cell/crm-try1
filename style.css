@@ -235,6 +235,22 @@ h3 {
 .btn-edit:hover   { background: var(--accent-dim); color: #fff; }
 .btn-delete:hover { background: #B33A3A; color: #fff; }
 
+.btn-danger {
+  background: #B33A3A;
+  color: #fff;
+  border: none;
+  padding: 9px 20px;
+  border-radius: 2px;
+  cursor: pointer;
+  font-family: var(--ff-body);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  transition: background 0.15s, transform 0.1s;
+}
+.btn-danger:hover  { background: #8B2020; }
+.btn-danger:active { transform: scale(0.98); }
+
 /* ─── TABLE ───────────────────────────────────────────────────── */
 .search-bar { margin-bottom: 16px; }
 .search-bar input {
