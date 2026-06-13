@@ -145,6 +145,7 @@ document.getElementById('contact-form').addEventListener('submit', e => {
     save('crm_cid', nextContactId);
   }
   save('crm_contacts', contacts);
+  renderDashboard();
   closeModal('modal-contact');
   renderContacts(document.getElementById('contact-search').value);
 });
@@ -317,6 +318,7 @@ document.getElementById('deal-form').addEventListener('submit', e => {
     save('crm_did', nextDealId);
   }
   save('crm_deals', deals);
+  renderDashboard();
   closeModal('modal-deal');
   renderDeals();
 });
