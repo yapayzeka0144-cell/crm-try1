@@ -97,6 +97,8 @@ function renderContacts(filter = '') {
 
 document.getElementById('contact-search').addEventListener('input', e => renderContacts(e.target.value));
 
+document.getElementById('activity-search').addEventListener('input', e => renderActivities(e.target.value));
+
 document.getElementById('contacts-tbody').addEventListener('click', e => {
   const btn = e.target.closest('[data-action]');
   if (!btn) return;
@@ -329,9 +331,18 @@ function deleteDeal(id) {
 }
 
 // ─── AKTİVİTELER ───────────────────────────────────────────────
-function renderActivities() {
+function renderActivities(filter = '') {
+  const q = filter.toLowerCase();
   const list = document.getElementById('activities-list');
-  const sorted = [...activities].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+  const sorted = [...activities]
+    .filter(a => {
+      if (!q) return true;
+      const c = contacts.find(c => c.id === a.contactId);
+      return a.title.toLowerCase().includes(q)
+        || (c && c.name.toLowerCase().includes(q))
+        || (ACTIVITY_TYPES[a.type] || '').toLowerCase().includes(q);
+    })
+    .sort((a, b) => (b.date || '').localeCompare(a.date || ''));
   if (!sorted.length) {
     list.innerHTML = '<p class="empty-msg">Henüz aktivite yok.</p>';
     return;
@@ -363,7 +374,7 @@ document.getElementById('activities-list').addEventListener('change', e => {
   if (e.target.dataset.action === 'toggle-activity') {
     const id = parseInt(e.target.dataset.id);
     const a = activities.find(a => a.id === id);
-    if (a) { a.done = e.target.checked; save('crm_activities', activities); renderActivities(); }
+    if (a) { a.done = e.target.checked; save('crm_activities', activities); renderActivities(document.getElementById('activity-search').value); }
   }
 });
 
@@ -377,7 +388,7 @@ document.getElementById('activities-list').addEventListener('click', e => {
     if (!confirm('Bu aktiviteyi silmek istiyor musunuz?')) return;
     activities = activities.filter(a => a.id !== id);
     save('crm_activities', activities);
-    renderActivities();
+    renderActivities(document.getElementById('activity-search').value);
   }
 });
 
@@ -417,7 +428,7 @@ document.getElementById('activity-form').addEventListener('submit', e => {
   }
   save('crm_activities', activities);
   closeModal('modal-activity');
-  renderActivities();
+  renderActivities(document.getElementById('activity-search').value);
 });
 
 document.getElementById('cancel-activity').addEventListener('click', () => closeModal('modal-activity'));
