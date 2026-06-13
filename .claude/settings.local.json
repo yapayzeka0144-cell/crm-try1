@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(Start-Process \"C:\\\\Users\\\\egitim\\\\Desktop\\\\claude calısmalar\\\\proje1\\\\index.html\")"
+    ]
+  }
+}
